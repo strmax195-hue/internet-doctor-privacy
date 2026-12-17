@@ -121,9 +121,7 @@
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
   }
 
   /* Language pill button matching DoctorScreen.kt lines 100-112 */
@@ -196,7 +194,8 @@
   .hero h1 {
     margin: 0 0 8px;
     font-size: clamp(22px, 4vw, 27px);
-    line-height: 1.22;
+    line-height: 1.32;
+    overflow-wrap: anywhere;
     font-weight: 700;
     letter-spacing: -0.015em;
     color: var(--text);
@@ -360,6 +359,7 @@
     pointer-events: none;
     transition: opacity 0.16s ease;
   }
+  .modal-backdrop[hidden] { display: none; }
   .modal-backdrop.open {
     opacity: 1;
     pointer-events: auto;
@@ -851,7 +851,10 @@
         searchEl.value = '';
         renderLangList('');
         backdropEl.hidden = false;
+        backdropEl.inert = false;
+        document.querySelector('main').inert = true;
         requestAnimationFrame(function () {
+          if (backdropEl.inert) return;
           backdropEl.classList.add('open');
           document.body.classList.add('modal-open');
           triggerEl.setAttribute('aria-expanded', 'true');
@@ -860,6 +863,8 @@
       }
 
       function closeModal() {
+        backdropEl.inert = true;
+        document.querySelector('main').inert = false;
         backdropEl.classList.remove('open');
         document.body.classList.remove('modal-open');
         triggerEl.setAttribute('aria-expanded', 'false');
