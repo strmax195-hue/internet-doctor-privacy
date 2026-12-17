@@ -764,6 +764,8 @@
         triggerEl.setAttribute('aria-label', meta.langTitle + ': ' + meta.name);
         modalTitleEl.textContent = meta.langTitle;
         searchEl.placeholder = meta.searchHint;
+        searchEl.setAttribute('aria-label', meta.searchHint);
+        closeEl.setAttribute('aria-label', meta.cancel);
         cancelEl.textContent = meta.cancel;
 
         var html = [];
